@@ -46,7 +46,7 @@ public class Container {
     private String cpuList;
     private String cpuListWoW64;
     private String desktopTheme = WineThemeManager.DEFAULT_DESKTOP_THEME;
-    private String box64Preset = Box64Preset.COMPATIBILITY;
+    private String box64Preset = Box64Preset.CONSERVATIVE;
     private File rootDir;
     private JSONObject extraData;
 
