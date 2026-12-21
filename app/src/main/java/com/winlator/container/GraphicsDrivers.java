@@ -2,7 +2,6 @@ package com.winlator.container;
 
 import android.content.Context;
 
-import com.winlator.core.GPUHelper;
 import com.winlator.core.KeyValueSet;
 
 public abstract class GraphicsDrivers {
@@ -16,17 +15,16 @@ public abstract class GraphicsDrivers {
 
     public static String getName(String identifier) {
         switch (identifier) {
-            case TURNIP: return "Turnip";
             case VORTEK: return "Vortek";
             case ZINK: return "Zink";
             case VIRGL: return "VirGL";
             case GLADIO: return "Gladio";
-            default: return "None";
+            default: return "Vortek";
         }
     }
 
     public static boolean isVulkanDriver(String identifier) {
-        return identifier != null && (identifier.equals(TURNIP) || identifier.equals(VORTEK));
+        return identifier != null && (identifier.equals(VORTEK) || identifier.equals(TURNIP));
     }
 
     public static boolean isOpenGLDriver(String identifier) {
@@ -35,7 +33,7 @@ public abstract class GraphicsDrivers {
 
     public static String[] getItems(String apiName) {
         if (apiName.equalsIgnoreCase("VULKAN")) {
-            return new String[]{getName(TURNIP), getName(VORTEK)};
+            return new String[]{getName(VORTEK)};
         }
         else if (apiName.equalsIgnoreCase("OPENGL")) {
             return new String[]{getName(ZINK), getName(VIRGL), getName(GLADIO)};
@@ -45,12 +43,13 @@ public abstract class GraphicsDrivers {
 
     public static String[] parseIdentifiers(String graphicsDriver) {
         if (graphicsDriver == null || graphicsDriver.isEmpty()) return new String[]{DEFAULT_VULKAN_DRIVER, DEFAULT_OPENGL_DRIVER};
+        graphicsDriver = graphicsDriver.replace(TURNIP, VORTEK);
         if (graphicsDriver.contains(",")) {
             return graphicsDriver.split(",");
         }
         else {
             if (isVulkanDriver(graphicsDriver)) {
-                return new String[]{graphicsDriver, DEFAULT_OPENGL_DRIVER};
+                return new String[]{VORTEK, DEFAULT_OPENGL_DRIVER};
             }
             else if (isOpenGLDriver(graphicsDriver)) {
                 return new String[]{DEFAULT_VULKAN_DRIVER, graphicsDriver};
@@ -79,6 +78,6 @@ public abstract class GraphicsDrivers {
     }
 
     public static String getDefaultDriver(Context context) {
-        return GPUHelper.getAdrenoModelId(context) > 0 ? GraphicsDrivers.TURNIP+","+GraphicsDrivers.DEFAULT_OPENGL_DRIVER : GraphicsDrivers.VORTEK+","+GraphicsDrivers.DEFAULT_OPENGL_DRIVER;
+        return GraphicsDrivers.VORTEK + "," + GraphicsDrivers.DEFAULT_OPENGL_DRIVER;
     }
 }
